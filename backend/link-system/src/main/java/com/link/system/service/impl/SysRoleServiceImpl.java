@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.link.common.annotation.AuditLog;
 import com.link.common.core.domain.PageQuery;
 import com.link.common.exception.ServiceException;
 import com.link.system.entity.SysRole;
@@ -46,6 +47,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     }
 
     @Override
+    @AuditLog(module = "角色管理", operation = AuditLog.AuditOperation.CREATE)
     public void createRole(SysRole role) {
         // 检查角色标识是否存在
         long count = count(new LambdaQueryWrapper<SysRole>().eq(SysRole::getRoleKey, role.getRoleKey()));
@@ -58,6 +60,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     }
 
     @Override
+    @AuditLog(module = "角色管理", operation = AuditLog.AuditOperation.UPDATE)
     public void updateRole(Long id, SysRole role) {
         SysRole existing = getById(id);
         if (existing == null) {
@@ -72,6 +75,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     }
 
     @Override
+    @AuditLog(module = "角色管理", operation = AuditLog.AuditOperation.DELETE)
     @Transactional(rollbackFor = Exception.class)
     public void deleteRole(Long id) {
         SysRole role = getById(id);
@@ -87,6 +91,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     }
 
     @Override
+    @AuditLog(module = "角色管理", operation = AuditLog.AuditOperation.GRANT_PERMISSION)
     @Transactional(rollbackFor = Exception.class)
     public void assignMenus(Long roleId, List<Long> menuIds) {
         SysRole role = getById(roleId);
