@@ -6,6 +6,7 @@ import com.link.auth.dto.LoginDTO;
 import com.link.auth.entity.SysUser;
 import com.link.auth.mapper.AuthUserMapper;
 import com.link.auth.vo.LoginVO;
+import com.link.common.annotation.AuditLog;
 import com.link.common.annotation.Log;
 import com.link.common.exception.ServiceException;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,7 @@ public class AuthService {
     /**
      * 用户名密码登录
      */
+    @AuditLog(module = "认证", operation = "登录", description = "用户登录")
     @Log(module = "认证", type = Log.OperationType.LOGIN)
     public LoginVO login(LoginDTO dto) {
         // 查询用户
@@ -57,6 +59,7 @@ public class AuthService {
     /**
      * 退出登录
      */
+    @AuditLog(module = "认证", operation = "登出", description = "用户退出登录")
     @Log(module = "认证", type = Log.OperationType.LOGOUT)
     public void logout() {
         StpUtil.logout();

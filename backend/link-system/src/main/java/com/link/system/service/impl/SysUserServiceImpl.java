@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.link.common.annotation.AuditLog;
 import com.link.common.core.domain.PageQuery;
 import com.link.common.exception.ServiceException;
 import com.link.system.dto.UserCreateDTO;
@@ -78,6 +79,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
+    @AuditLog(module = "用户管理", operation = "创建用户", description = "创建新用户")
     @Transactional(rollbackFor = Exception.class)
     public void createUser(UserCreateDTO dto) {
         // 检查用户名是否存在
@@ -106,6 +108,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
+    @AuditLog(module = "用户管理", operation = "更新用户", description = "更新用户信息")
     @Transactional(rollbackFor = Exception.class)
     public void updateUser(Long id, UserUpdateDTO dto) {
         SysUser user = getById(id);
@@ -142,6 +145,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
+    @AuditLog(module = "用户管理", operation = "删除用户", description = "删除用户")
     @Transactional(rollbackFor = Exception.class)
     public void deleteUser(Long id) {
         SysUser user = getById(id);
@@ -179,6 +183,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
+    @AuditLog(module = "用户管理", operation = "修改密码", description = "修改用户密码")
     public void updatePassword(Long userId, String oldPassword, String newPassword) {
         SysUser user = getById(userId);
         if (user == null) {
