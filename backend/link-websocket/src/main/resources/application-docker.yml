@@ -1,0 +1,32 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: link-websocket
+  data:
+    redis:
+      host: redis
+      port: 6379
+      database: 0
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+
+# WebSocket 配置
+websocket:
+  port: 9090
+
+# Sa-Token
+sa-token:
+  token-name: Authorization
+  timeout: 86400
+  is-read-header: true
+  is-read-cookie: false
+
+logging:
+  level:
+    com.link: info

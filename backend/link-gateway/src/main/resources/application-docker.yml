@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: link-gateway
+  data:
+    redis:
+      host: redis
+      port: 6379
+      database: 0
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+    gateway:
+      routes:
+        # 认证服务
+        - id: link-auth
+          uri: http://auth:8082
+          predicates:
+            - Path=/auth/**
+        # 系统服务
+        - id: link-system
+          uri: http://system:8081
+          predicates:
+            - Path=/user/**,/role/**,/menu/**
+        # AI 服务
+        - id: link-ai
+          uri: http://ai:8083
+          predicates:
+            - Path=/ai/**
+
+# Sa-Token
+sa-token:
+  token-name: Authorization
+  timeout: 86400
+  is-read-header: true
+  is-read-cookie: false
+
+logging:
+  level:
+    org.springframework.cloud.gateway: info
