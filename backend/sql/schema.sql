@@ -135,6 +135,28 @@ CREATE TABLE `sys_operation_log` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作日志表';
 
 -- ----------------------------
+-- 审计日志表
+-- ----------------------------
+DROP TABLE IF EXISTS `audit_log`;
+CREATE TABLE `audit_log` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'ID',
+    `user_id` BIGINT DEFAULT NULL COMMENT '用户ID',
+    `username` VARCHAR(50) DEFAULT '' COMMENT '用户名',
+    `operation` VARCHAR(50) DEFAULT '' COMMENT '操作类型',
+    `module` VARCHAR(50) DEFAULT '' COMMENT '模块',
+    `method` VARCHAR(200) DEFAULT '' COMMENT '方法名',
+    `params` TEXT COMMENT '请求参数',
+    `result` TEXT COMMENT '执行结果',
+    `status` TINYINT DEFAULT 1 COMMENT '状态 0-失败 1-成功',
+    `error_msg` TEXT COMMENT '错误信息',
+    `ip` VARCHAR(50) DEFAULT '' COMMENT 'IP地址',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_user_id` (`user_id`),
+    KEY `idx_create_time` (`create_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='审计日志表';
+
+-- ----------------------------
 -- AI 对话表
 -- ----------------------------
 DROP TABLE IF EXISTS `ai_conversation`;

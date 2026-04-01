@@ -7,6 +7,7 @@ import com.link.ai.entity.AiConversation;
 import com.link.ai.entity.AiMessage;
 import com.link.ai.mapper.AiConversationMapper;
 import com.link.ai.mapper.AiMessageMapper;
+import com.link.common.annotation.AuditLog;
 import com.link.common.exception.ServiceException;
 import com.link.common.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,7 @@ public class AiChatService {
     /**
      * 普通对话
      */
+    @AuditLog(module = "AI对话", operation = "普通对话")
     public String chat(ChatRequestDTO dto) {
         Long userId = SecurityUtils.getUserId();
         AiConversation conversation = getOrCreateConversation(dto, userId);
@@ -63,6 +65,7 @@ public class AiChatService {
     /**
      * 流式对话
      */
+    @AuditLog(module = "AI对话", operation = "流式对话")
     public Flux<String> chatStream(ChatRequestDTO dto) {
         Long userId = SecurityUtils.getUserId();
         AiConversation conversation = getOrCreateConversation(dto, userId);
@@ -122,6 +125,7 @@ public class AiChatService {
     /**
      * 删除对话
      */
+    @AuditLog(module = "AI对话", operation = "删除对话")
     public void deleteConversation(Long conversationId) {
         Long userId = SecurityUtils.getUserId();
         AiConversation conversation = conversationMapper.selectById(conversationId);
