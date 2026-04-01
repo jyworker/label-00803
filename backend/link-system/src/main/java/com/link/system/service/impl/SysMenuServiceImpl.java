@@ -2,6 +2,7 @@ package com.link.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.link.common.annotation.AuditLog;
 import com.link.common.exception.ServiceException;
 import com.link.system.entity.SysMenu;
 import com.link.system.entity.SysRoleMenu;
@@ -43,6 +44,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
     @Override
+    @AuditLog(module = "菜单管理", operation = "创建菜单")
     public void createMenu(SysMenu menu) {
         menu.setStatus(1);
         save(menu);
@@ -50,6 +52,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
     @Override
+    @AuditLog(module = "菜单管理", operation = "更新菜单")
     public void updateMenu(Long id, SysMenu menu) {
         SysMenu existing = getById(id);
         if (existing == null) {
@@ -61,6 +64,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
     @Override
+    @AuditLog(module = "菜单管理", operation = "删除菜单")
     public void deleteMenu(Long id) {
         // 检查是否有子菜单
         long count = count(new LambdaQueryWrapper<SysMenu>().eq(SysMenu::getParentId, id));
@@ -73,6 +77,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
 
     @Override
     @Transactional(rollbackFor = Exception.class)
+    @AuditLog(module = "菜单管理", operation = "重置菜单")
     public void resetMenus() {
         // 清空角色-菜单关联（物理删除）
         roleMenuMapper.delete(new LambdaQueryWrapper<>());
